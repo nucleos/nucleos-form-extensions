@@ -37,18 +37,6 @@ parameters:
 			path: tests/Test/AbstractFormHandlerTestCaseTest.php
 
 		-
-			message: '#^Method Nucleos\\Form\\Tests\\Type\\BaseTypeTestCase\:\:create\(\) should return Symfony\\Component\\Form\\FormInterface\<T\> but returns Symfony\\Component\\Form\\FormInterface\<null\>\.$#'
-			identifier: return.type
-			count: 1
-			path: tests/Type/BaseTypeTestCase.php
-
-		-
-			message: '#^Method Nucleos\\Form\\Tests\\Type\\BaseTypeTestCase\:\:createNamed\(\) should return Symfony\\Component\\Form\\FormInterface\<T\> but returns Symfony\\Component\\Form\\FormInterface\<null\>\.$#'
-			identifier: return.type
-			count: 1
-			path: tests/Type/BaseTypeTestCase.php
-
-		-
 			message: '#^Method Nucleos\\Form\\Tests\\Type\\DoctrineDiscriminatorTypeTest\:\:getTypes\(\) return type with generic interface Symfony\\Component\\Form\\FormTypeInterface does not specify its types\: TData$#'
 			identifier: missingType.generics
 			count: 1

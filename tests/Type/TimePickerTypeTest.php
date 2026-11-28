@@ -26,8 +26,7 @@ final class TimePickerTypeTest extends BaseTypeTestCase
 
     public function testSubmitNullUsesDefaultEmptyData($emptyData = '05:23', $expectedData = null): void
     {
-        $builder = $this->factory->createBuilder($this->getTestedType(), null, [
-        ]);
+        $builder = $this->factory->createBuilder($this->getTestedType(), null, []);
 
         if ($builder->getCompound()) {
             $emptyData = [];
@@ -44,7 +43,10 @@ final class TimePickerTypeTest extends BaseTypeTestCase
 
         self::assertSame($emptyData, $form->getViewData());
         self::assertSame('05:23:00', $form->getNormData()->format('H:i:s'));
-        self::assertSame('05:23:00', $form->getData()->format('H:i:s'));
+        $data = $form->getData();
+
+        self::assertInstanceOf(DateTimeInterface::class, $data);
+        self::assertSame('05:23:00', $data->format('H:i:s'));
     }
 
     protected function getTestedType(): string
